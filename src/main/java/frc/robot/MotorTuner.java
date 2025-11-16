@@ -22,6 +22,7 @@ import edu.wpi.first.math.controller.SimpleMotorFeedforward;
 import edu.wpi.first.math.trajectory.TrapezoidProfile.Constraints;
 import edu.wpi.first.wpilibj.RobotState;
 /*
+ * COPY THIS FILE INTO PROJECT
  * Publishes values for tuning PID via DogLog
  */
 public class MotorTuner extends DogLog{
