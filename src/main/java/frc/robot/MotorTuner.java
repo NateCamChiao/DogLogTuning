@@ -7,8 +7,8 @@ import com.ctre.phoenix6.configs.Slot0Configs;
 import com.ctre.phoenix6.configs.TalonFXConfigurator;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.revrobotics.spark.SparkMax;
-import com.revrobotics.spark.SparkBase.PersistMode;
-import com.revrobotics.spark.SparkBase.ResetMode;
+import com.revrobotics.PersistMode;
+import com.revrobotics.ResetMode;
 import com.revrobotics.spark.config.ClosedLoopConfig;
 import com.revrobotics.spark.config.ClosedLoopConfigAccessor;
 import com.revrobotics.spark.config.SparkMaxConfig;
@@ -99,9 +99,10 @@ public class MotorTuner extends DogLog{
                 );
                 motor.configure(baseConfig, ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
             });
-            DogLog.tunable(motorName + " kV", closedLoopAccessor.getFF(), updatedValue -> {
+            DogLog.tunable(motorName + " kV", closedLoopAccessor.feedForward.getkV(), updatedValue -> {
+                closedLoopConfig.feedForward.kV(updatedValue);
                 baseConfig.apply(
-                    closedLoopConfig.velocityFF(updatedValue)
+                    closedLoopConfig
                 );
                 motor.configure(baseConfig, ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
             });
